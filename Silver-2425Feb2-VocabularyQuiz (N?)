@@ -1,0 +1,32 @@
+// Source: https://usaco.guide/general/io
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int N;
+    cin >> N;
+    vector<int> len(N+1,0);   //word length
+    vector<int> parent(N+1,0); //parent value
+    vector<int> children(N+1,0); //children count
+    for (int i=1;i<=N;i++){
+        int x;
+        cin >> x;
+        parent[i] = x;
+        children[x]++;
+        len[i] = len[x]+1;
+    }
+    //iterate thru
+    int x;
+    while (cin >> x){
+        int curr = x;
+        //climb when only child
+        while (curr!=0 && children[parent[curr]]==1){
+            curr = parent[curr];
+        }
+        cout << len[curr] << endl;
+        if (curr!=0){
+            children[parent[curr]]--;
+        }
+    }
+}
